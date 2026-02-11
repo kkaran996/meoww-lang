@@ -21,7 +21,7 @@
 | Feature | Description |
 |---------|-------------|
 | 🔤 **Base-129 Token System** | Uses 129 Unicode variants of m, e, o, w, i, a (Cyrillic, Greek, Math, CJK) for ultra-compact output (90% smaller) |
-| 📦 **Lossless Compression** | Dictionary maps 80+ words to emojis. Preserves **Case**, **Whitespace**, and **Punctuation** perfectly |
+| 📦 **Lossless Compression** | Dictionary maps **600+ words** to emojis. Preserves **Case**, **Whitespace**, and **Punctuation** perfectly |
 | 🔐 **XOR Key Encryption** | Optional secret key XOR-scrambles bytes before encoding — unbreakable without the key |
 | 🎨 **Premium Website** | Glassmorphism UI, toast notifications, live stats, feature badges |
 | 📖 **Full Documentation** | Dedicated docs page with API reference and examples |
