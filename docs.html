@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meoww Lang Docs | API Reference & Guide</title>
+
+    <!-- SEO -->
+    <meta name="description"
+        content="Complete documentation for Meoww Lang — the cat-themed encryption library. API reference, examples, and integration guide.">
+    <meta name="keywords" content="meoww lang docs, cat encryption api, meow translator documentation">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#ff85a2">
+    <link rel="icon" href="https://fav.farm/🐱" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Fredoka:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #ff85a2;
+            --primary-dark: #ff5c8a;
+            --secondary: #b583f8;
+            --secondary-dark: #904ef5;
+            --bg: #faf7ff;
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --text-main: #4a306d;
+            --text-muted: #8e7db3;
+            --border: #eddefa;
+            --code-bg: #1e1b2e;
+            --code-text: #e2d9f3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--text-main);
+            line-height: 1.7;
+        }
+
+        /* ─── Nav ──────────────────────────────── */
+        .docs-nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(250, 247, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-dark);
+        }
+
+        /* ─── Layout ───────────────────────────── */
+        .docs-layout {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+
+        /* ─── Hero ─────────────────────────────── */
+        .docs-hero {
+            text-align: center;
+            padding: 40px 0 30px;
+        }
+
+        .docs-hero h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .docs-hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-top: 8px;
+        }
+
+        .version-badge {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 4px 14px;
+            border-radius: 20px;
+            background: rgba(139, 92, 246, 0.1);
+            color: var(--secondary-dark);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* ─── Sections ─────────────────────────── */
+        .doc-section {
+            margin-top: 40px;
+        }
+
+        .doc-section h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.6rem;
+            color: var(--primary-dark);
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 16px;
+        }
+
+        .doc-section h3 {
+            font-size: 1.15rem;
+            color: var(--secondary-dark);
+            margin: 20px 0 8px;
+        }
+
+        .doc-section p,
+        .doc-section li {
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .doc-section ul,
+        .doc-section ol {
+            padding-left: 24px;
+            margin: 8px 0;
+        }
+
+        .doc-section li {
+            margin-bottom: 4px;
+        }
+
+        /* ─── Code Blocks ──────────────────────── */
+        pre {
+            background: var(--code-bg);
+            color: var(--code-text);
+            border-radius: 14px;
+            padding: 20px;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin: 12px 0;
+            border: 1px solid rgba(181, 131, 248, 0.2);
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+        }
+
+        :not(pre)>code {
+            background: #f3e8ff;
+            padding: 2px 7px;
+            border-radius: 6px;
+            color: var(--secondary-dark);
+        }
+
+        /* ─── Keyword highlights in code ───────── */
+        .kw {
+            color: #c792ea;
+        }
+
+        .str {
+            color: #c3e88d;
+        }
+
+        .cm {
+            color: #646a73;
+        }
+
+        .fn {
+            color: #82aaff;
+        }
+
+        .num {
+            color: #f78c6c;
+        }
+
+        /* ─── Info Cards ───────────────────────── */
+        .info-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            margin: 16px 0;
+        }
+
+        .info-card.warn {
+            border-left: 4px solid #f59e0b;
+            background: #fffbeb;
+        }
+
+        .info-card.tip {
+            border-left: 4px solid #22c55e;
+            background: #f0fdf4;
+        }
+
+        .info-card strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* ─── API Table ────────────────────────── */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 0.9rem;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: #f8f0ff;
+            font-weight: 600;
+            color: var(--secondary-dark);
+        }
+
+        td code {
+            font-size: 0.82rem;
+        }
+
+        /* ─── Footer ───────────────────────────── */
+        .docs-footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            margin-top: 60px;
+        }
+
+        @media (max-width: 600px) {
+            .docs-hero h1 {
+                font-size: 2rem;
+            }
+
+            .docs-nav {
+                padding: 12px 16px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .docs-layout {
+                padding: 20px 16px 60px;
+            }
+
+            pre {
+                font-size: 0.78rem;
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="docs-nav">
+        <a href="index.html" class="nav-brand">🐱 Meoww Lang</a>
+        <div class="nav-links">
+            <a href="index.html">Translator</a>
+            <a href="docs.html">Docs</a>
+        </div>
+    </nav>
+
+    <div class="docs-layout">
+
+        <div class="docs-hero">
+            <h1>📖 Documentation</h1>
+            <p>Everything you need to integrate and use Meoww Lang</p>
+            <span class="version-badge">v2.0.0</span>
+        </div>
+
+        <!-- Quick Start -->
+        <section class="doc-section">
+            <h2>⚡ Quick Start</h2>
+            <h3>Browser</h3>
+            <pre><span class="cm">&lt;!-- Include the library --&gt;</span>
+<span class="kw">&lt;script</span> <span class="fn">src</span>=<span class="str">"meoww-lang.js"</span><span class="kw">&gt;&lt;/script&gt;</span>
+
+<span class="kw">&lt;script&gt;</span>
+  <span class="cm">// Standard encryption (Base-129)</span>
+  <span class="kw">const</span> encrypted = MeowwLang.<span class="fn">encrypt</span>(<span class="str">"Hello"</span>);
+  console.<span class="fn">log</span>(encrypted); <span class="cm">// "ℳ℮·𝐨·𝐰·𝐰"</span>
+
+  <span class="cm">// Ultra-compression (Lossless)</span>
+  <span class="kw">const</span> tiny = MeowwLang.<span class="fn">encrypt</span>(<span class="str">"i love you"</span>, <span class="kw">true</span>);
+  console.<span class="fn">log</span>(tiny); <span class="cm">// "🐱‍👤😻💖😽"</span>
+
+  <span class="cm">// Decrypt</span>
+  <span class="kw">const</span> original = MeowwLang.<span class="fn">decrypt</span>(encrypted);
+  console.<span class="fn">log</span>(original); <span class="cm">// "Hello"</span>
+<span class="kw">&lt;/script&gt;</span></pre>
+
+            <h3>Node.js</h3>
+            <pre><span class="kw">const</span> MeowwLang = <span class="fn">require</span>(<span class="str">'./meoww-lang.js'</span>);
+
+<span class="kw">const</span> encrypted = MeowwLang.<span class="fn">encrypt</span>(<span class="str">"Secret message"</span>, <span class="kw">false</span>, <span class="str">"my-key"</span>);
+<span class="kw">const</span> decrypted = MeowwLang.<span class="fn">decrypt</span>(encrypted, <span class="str">"my-key"</span>);
+console.<span class="fn">log</span>(decrypted); <span class="cm">// "Secret message"</span></pre>
+        </section>
+
+        <!-- API Reference -->
+        <section class="doc-section">
+            <h2>📋 API Reference</h2>
+
+            <h3><code>MeowwLang.encrypt(text, useCompression?, key?)</code></h3>
+            <p>Encrypts plaintext into Meoww Lang format.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Type</th>
+                        <th>Default</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>text</code></td>
+                        <td>string</td>
+                        <td>—</td>
+                        <td>The plaintext to encrypt</td>
+                    </tr>
+                    <tr>
+                        <td><code>useCompression</code></td>
+                        <td>boolean</td>
+                        <td><code>false</code></td>
+                        <td>Enable ultra-compression mode</td>
+                    </tr>
+                    <tr>
+                        <td><code>key</code></td>
+                        <td>string</td>
+                        <td><code>""</code></td>
+                        <td>Optional secret key for XOR encryption</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><strong>Returns:</strong> <code>string</code> — The encrypted Meoww Lang string.</p>
+
+            <h3><code>MeowwLang.decrypt(meowwText, key?)</code></h3>
+            <p>Decrypts Meoww Lang text back to plaintext.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Type</th>
+                        <th>Default</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>meowwText</code></td>
+                        <td>string</td>
+                        <td>—</td>
+                        <td>The Meoww Lang string to decrypt</td>
+                    </tr>
+                    <tr>
+                        <td><code>key</code></td>
+                        <td>string</td>
+                        <td><code>""</code></td>
+                        <td>The same key used during encryption</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><strong>Returns:</strong> <code>string</code> — The decrypted plaintext.</p>
+
+            <h3><code>MeowwLang.version</code></h3>
+            <p>Returns the library version string (e.g., <code>"2.0.0"</code>).</p>
+        </section>
+
+        <!-- Encryption Modes -->
+        <section class="doc-section">
+            <h2>🔐 Encryption Modes</h2>
+
+            <h3>1. Standard Mode (Base-129)</h3>
+            <p>Each character is encoded using <strong>129 Unicode variants</strong> of meow letters (<code>m</code>,
+                <code>e</code>, <code>o</code>, <code>w</code>, <code>i</code>, <code>a</code>).
+                This includes Cyrillic, Greek, Math, and CJK variants.
+            </p>
+            <pre><span class="cm">// "H" → "ℳ℮" (Base-129)</span>
+MeowwLang.<span class="fn">encrypt</span>(<span class="str">"Hi"</span>);
+<span class="cm">// → "ℳ℮·𝐨" (90% shorter than v1)</span></pre>
+
+            <h3>2. Ultra-Compression (Lossless)</h3>
+            <p>Maps 80+ common English words to single emojis. Preserves <strong>Case</strong> (`⇪`),
+                <strong>Whitespace</strong> (`␣`, `⇥`), and <strong>Newlines</strong> (`⏎`) exactly.
+            </p>
+            <pre>MeowwLang.<span class="fn">encrypt</span>(<span class="str">"i love you"</span>, <span class="kw">true</span>);
+<span class="cm">// → "🐱‍👤😻💖😽" (Lossless!)</span></pre>
+
+            <h3>3. Key-Based Encryption (XOR Scrambling)</h3>
+            <p>When a secret key is provided, the entire byte stream is <strong>XOR-scrambled</strong> with the key
+                before encoding. Without the exact key, the output is unreadable gibberish.</p>
+            <pre><span class="cm">// Encrypt with key</span>
+<span class="kw">const</span> enc = MeowwLang.<span class="fn">encrypt</span>(<span class="str">"Top Secret"</span>, <span class="kw">false</span>, <span class="str">"myKey123"</span>);
+
+<span class="cm">// Decrypt with correct key → "Top Secret"</span>
+MeowwLang.<span class="fn">decrypt</span>(enc, <span class="str">"myKey123"</span>);
+
+<span class="cm">// Decrypt with wrong key → garbled output</span>
+MeowwLang.<span class="fn">decrypt</span>(enc, <span class="str">"wrongKey"</span>);</pre>
+
+            <div class="info-card warn">
+                <strong>⚠️ Important</strong>
+                You must use the <strong>exact same key</strong> for decryption. There is no key recovery — if you
+                forget the key, the message cannot be decoded.
+            </div>
+        </section>
+
+        <!-- Format Detection -->
+        <section class="doc-section">
+            <h2>🏷️ Format Markers</h2>
+            <p>The library uses prefix markers to auto-detect the format during decryption:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Marker</th>
+                        <th>Format</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>🔑</td>
+                        <td>Standard + Key</td>
+                        <td>XOR-scrambled standard mode</td>
+                    </tr>
+                    <tr>
+                        <td>🐱‍👤</td>
+                        <td>Ultra-Compressed</td>
+                        <td>Dictionary-based (no key)</td>
+                    </tr>
+                    <tr>
+                        <td>🔐</td>
+                        <td>Compressed + Key</td>
+                        <td>Full XOR + Base-12 encoding</td>
+                    </tr>
+                    <tr>
+                        <td><em>(none)</em></td>
+                        <td>Standard</td>
+                        <td>Plain Base-13 meow tokens</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Dictionary -->
+        <section class="doc-section">
+            <h2>📚 Dictionary (80+ Words)</h2>
+            <p>Ultra-Compression maps these common words to single emojis for maximum efficiency. It is now fully
+                <strong>Lossless</strong>, preserving punctuation, case (<code>⇪</code>), and whitespace
+                (<code>␣</code>, <code>⇥</code>, <code>⏎</code>) perfectly:</p>
+            <div class="info-card tip">
+                <strong>💡 Tip</strong>
+                Use ultra-compression for everyday messages with common English words. The more dictionary words your
+                message contains, the shorter the output.
+            </div>
+            <pre><span class="cm">// Pronouns & Articles</span>
+"i"→😻, "me"→😺, "my"→😼, "you"→😽, "we"→👫, "they"→👥, "a"→🎈, "the"→🐈
+
+<span class="cm">// Common Verbs</span>
+"am"→😸, "is"→🐱, "are"→🌟, "love"→💖, "have"→🤲, "do"→🔨, "can"→🥫, "will"→🔮
+
+<span class="cm">// Connectors</span>
+"and"→➕, "or"→⚖️, "but"→🛑, "not"→❌, "to"→📍, "in"→📦, "for"→🎁, "with"→🤝
+
+<span class="cm">// Greetings & More</span>
+"hi"→🐾, "hello"→✨, "yes"→✅, "no"→🚫, "good"→🌈, "world"→🌎
+<span class="cm">// ...and 50+ more words</span></pre>
+        </section>
+
+        <!-- Examples -->
+        <section class="doc-section">
+            <h2>🧪 Examples</h2>
+
+            <h3>Basic Encryption</h3>
+            <pre><span class="kw">const</span> msg = MeowwLang.<span class="fn">encrypt</span>(<span class="str">"Hello"</span>);
+console.<span class="fn">log</span>(msg);
+<span class="cm">// "www www | mmm ioo | mmm oii | mmm oii | mee emm"</span></pre>
+
+            <h3>Compressed + Key</h3>
+            <pre><span class="kw">const</span> secret = MeowwLang.<span class="fn">encrypt</span>(<span class="str">"i love you"</span>, <span class="kw">true</span>, <span class="str">"cat"</span>);
+console.<span class="fn">log</span>(secret);
+<span class="cm">// "🔐10:@{#$^&!%@}" (compact & encrypted!)</span>
+
+<span class="kw">const</span> decoded = MeowwLang.<span class="fn">decrypt</span>(secret, <span class="str">"cat"</span>);
+console.<span class="fn">log</span>(decoded); <span class="cm">// "i love you"</span></pre>
+
+            <h3>Round-Trip Verification</h3>
+            <pre><span class="kw">const</span> tests = [<span class="str">"Hello World!"</span>, <span class="str">"🐱 Meow"</span>, <span class="str">"12345"</span>];
+
+tests.<span class="fn">forEach</span>(text => {
+  <span class="kw">const</span> enc = MeowwLang.<span class="fn">encrypt</span>(text, <span class="kw">false</span>, <span class="str">"key"</span>);
+  <span class="kw">const</span> dec = MeowwLang.<span class="fn">decrypt</span>(enc, <span class="str">"key"</span>);
+  console.<span class="fn">log</span>(text === dec ? <span class="str">"✅ PASS"</span> : <span class="str">"❌ FAIL"</span>);
+});</pre>
+        </section>
+
+        <!-- Tech Stack -->
+        <section class="doc-section">
+            <h2>🛠️ Tech Stack</h2>
+            <ul>
+                <li><strong>Vanilla JavaScript</strong> — Zero dependencies, works everywhere</li>
+                <li><strong>TextEncoder/TextDecoder</strong> — Proper UTF-8 byte handling</li>
+                <li><strong>BigInt</strong> — Precise large number arithmetic for encoding</li>
+                <li><strong>XOR Cipher</strong> — Symmetric key encryption for message security</li>
+            </ul>
+        </section>
+
+        <footer class="docs-footer">
+            <p>Meoww Lang v2.0 · <a href="index.html" style="color: var(--primary);">Back to Translator</a> · Made with
+                💖 and 🐾</p>
+        </footer>
+    </div>
+
+</body>
+
+</html>

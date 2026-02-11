@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meoww Lang | The Ultimate Cat-Themed Translator</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Encrypt and decrypt secret messages using Meoww Lang! A fun, cat-themed encryption tool with ultra-compression and key-based security.">
+    <meta name="keywords"
+        content="cat translator, encryption, secret language, meow language, cat codes, funny translator, text obfuscator, secure messaging">
+    <meta name="author" content="Meoww Lang Team">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#ff85a2">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://meoww-lang.vercel.app/">
+    <meta property="og:title" content="Meoww Lang | Speak Cat, Keep Secrets! 🐾">
+    <meta property="og:description"
+        content="Turn your text into mysterious cat sounds. Features key-based encryption and ultra-compression.">
+    <meta property="og:image" content="https://placekitten.com/1200/630">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://meoww-lang.vercel.app/">
+    <meta property="twitter:title" content="Meoww Lang | The Purr-fect Encryption Tool">
+    <meta property="twitter:description"
+        content="Encrypt your secrets with the power of meows. Secure, fun, and cat-approved.">
+    <meta property="twitter:image" content="https://placekitten.com/1200/630">
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Meoww Lang Translator",
+      "url": "https://meoww-lang.vercel.app/",
+      "description": "A secure, web-based encryption tool that translates text into a custom cat-themed language with optional key-based protection.",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "All",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+    </script>
+
+    <link rel="icon" href="https://fav.farm/🐱" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Fredoka:wght@300..700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <div class="background-decor">
+        <div class="paw paw-1">🐾</div>
+        <div class="paw paw-2">🐾</div>
+        <div class="paw paw-3">🐾</div>
+        <div class="paw paw-4">🐾</div>
+    </div>
+
+    <main class="container">
+        <header class="header">
+            <div class="logo-area">
+                <span class="logo-emoji">🐱</span>
+                <h1>Meoww Lang</h1>
+            </div>
+            <p class="subtitle">Secure your secrets with the power of meows!</p>
+            <div class="header-actions">
+                <a href="docs.html" class="docs-link">📖 Docs</a>
+
+            </div>
+        </header>
+
+        <!-- Feature Badges -->
+        <div class="feature-badges">
+            <span class="badge badge-secure">🔐 Key Encrypted</span>
+            <span class="badge badge-fast">⚡ Ultra-Fast</span>
+            <span class="badge badge-fun">🐾 Cat-Themed</span>
+            <span class="badge badge-compress">📦 129 Tokens</span>
+        </div>
+
+        <section class="translator-card">
+            <div class="input-group">
+                <label for="input-text">Your Message</label>
+                <textarea id="input-text" placeholder="Type something to meow-ify..."></textarea>
+                <span class="char-count" id="input-count">0 chars</span>
+            </div>
+
+            <!-- Secret Key Input -->
+            <div class="key-group">
+                <label for="secret-key">🔑 Secret Key <small>(optional — adds XOR encryption)</small></label>
+                <div class="key-input-wrapper">
+                    <input type="password" id="secret-key" placeholder="Enter a secret key..." autocomplete="off">
+                    <button type="button" id="btn-toggle-key" class="key-toggle"
+                        aria-label="Toggle key visibility">👁️</button>
+                </div>
+            </div>
+
+            <div class="mode-toggle">
+                <label class="switch">
+                    <input type="checkbox" id="chk-compress">
+                    <span class="slider round"></span>
+                </label>
+                <div class="toggle-labels">
+                    <span class="toggle-title">Ultra-Compression Mode</span>
+                    <span class="toggle-desc">Dictionary-powered · up to 80% shorter output</span>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="btn-encrypt" class="primary-btn">Encrypt ✨</button>
+                <button id="btn-decrypt" class="secondary-btn">Decrypt 🔍</button>
+            </div>
+
+            <!-- Character Comparison Bar -->
+            <div class="stats-bar" id="stats-bar" style="display:none;">
+                <div class="stat">
+                    <span class="stat-label">Input</span>
+                    <span class="stat-value" id="stat-input">0</span>
+                </div>
+                <div class="stat-arrow">→</div>
+                <div class="stat">
+                    <span class="stat-label">Output</span>
+                    <span class="stat-value" id="stat-output">0</span>
+                </div>
+                <div class="stat-ratio" id="stat-ratio"></div>
+            </div>
+
+            <div class="input-group">
+                <label for="output-text">Meoww Lang Output</label>
+                <div class="textarea-wrapper">
+                    <textarea id="output-text" readonly placeholder="Result will appear here..."></textarea>
+                    <button id="btn-copy" class="copy-btn" title="Copy to clipboard">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                    </button>
+                </div>
+                <span class="char-count" id="output-count">0 chars</span>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Meoww Lang v2.0 · Made with 💖 and 🐾</p>
+        </footer>
+    </main>
+
+
+
+    <script src="meoww-lang.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
